@@ -7,7 +7,7 @@ requires-python = ">=3.10"
 [dependency-groups]
 dev = [
   "pyright==1.1.414",
-  "ruff==0.17.6",
+  "ruff==0.17.7",
 ]
 
 [tool.pyright]
@@ -32,20 +32,20 @@ select = ["ALL"]
 # Refer to https://docs.astral.sh/ruff/rules/
 ignore = [
   "any-type",
-  "missing-copyright-notice",
-  "missing-trailing-comma",
-  "undocumented-public-module",
-  "undocumented-public-class",
-  "undocumented-public-method",
-  "undocumented-public-function",
-  "undocumented-public-package",
-  "docstring-missing-returns",
-  "docstring-missing-yields",
-  "incorrect-blank-line-before-class",
-  "multi-line-summary-first-line",
-  "no-self-use",
   "bad-quotes-inline-string",
+  "incorrect-blank-line-before-class-docstring",
+  "missing-copyright-notice",
+  "missing-docstring-returns-section",
+  "missing-docstring-yields-section",
+  "missing-trailing-comma",
+  "multiline-docstring-summary-on-separate-line",
   "pytest-unittest-assertion",
+  "undocumented-public-class",
+  "undocumented-public-function",
+  "undocumented-public-method",
+  "undocumented-public-module",
+  "undocumented-public-package",
+  "unused-self",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -54,15 +54,15 @@ ignore = [
   "implicit-namespace-package",
   "print",
   # The script only runs git with fixed arguments.
-  "suspicious-subprocess-import",
-  "subprocess-without-shell-equals-true",
   "start-process-with-partial-path",
+  "subprocess-without-shell-equals-true",
+  "suspicious-subprocess-import",
 ]
 "tests/*" = [
   "implicit-namespace-package",
-  "suspicious-subprocess-import",
-  "subprocess-without-shell-equals-true",
   "start-process-with-partial-path",
+  "subprocess-without-shell-equals-true",
+  "suspicious-subprocess-import",
   # The script directory is added to sys.path before importing it.
   "module-import-not-at-top-of-file",
 ]
